@@ -1,0 +1,43 @@
+def P66.CycleCountStatement : (ℕ → Tables) → (ℕ → ℕ → ℕ → ℚ) → Prop :=
+fun build coeffs =>
+  (∀ (n : ℕ),
+      3 ≤ n →
+        (∃ S ⊆ vertices n, independent n S ∧ S.card = n * (n / 2) / 2) ∧
+          ∀ T ⊆ vertices n, independent n T → T.card ≤ n * (n / 2) / 2) ∧
+    ∀ (d : ℕ),
+      (∀ (n : ℕ),
+          3 ≤ n →
+            exactValue (build d) n =
+              {s ∈ (Finset.powersetCard 2 (Finset.range n)).powerset |
+                  independent n s ∧ s.card + d = n * (n / 2) / 2}.card) ∧
+        (∀ a < 4,
+            (tailPoly (build d) a).natDegree ≤ 4 * d + 2 ∧ ∀ (j : ℕ), coeffs d a j = (tailPoly (build d) a).coeff j) ∧
+          (∀ (n : ℕ), 4 * d + 4 ≤ n → Polynomial.eval (↑n) (tailPoly (build d) (n % 4)) = ↑(count n d)) ∧
+            (∀ (n v : ℕ), (n, v) ∈ prefixValues (build d) d ↔ 3 ≤ n ∧ n < 4 * d + 4 ∧ v = count n d) ∧
+              ∀ (n v : ℕ),
+                (n, v) ∈ exceptions (build d) d ↔
+                  3 ≤ n ∧ v = count n d ∧ ↑v ≠ Polynomial.eval (↑n) (tailPoly (build d) (n % 4))
+def P66.Claim : Prop :=
+CycleCountStatement generate coefficient
+def P66.vertices : ℕ → Finset (Finset ℕ) :=
+fun n => Finset.powersetCard 2 (Finset.range n)
+def P66.independent : ℕ → Finset (Finset ℕ) → Prop :=
+fun n s => ∀ x ∈ s, ∀ y ∈ s, delta x y ∉ edges n
+def P66.edges : ℕ → Finset (Finset ℕ) :=
+fun n => Finset.image (fun i => {i, (i + 1) % n}) (Finset.range n)
+def P66.delta : Finset ℕ → Finset ℕ → Finset ℕ :=
+fun x y => x \ y ∪ y \ x
+def P66.family : ℕ → ℕ → Finset (Finset (Finset ℕ)) :=
+fun n d => {s ∈ (vertices n).powerset | independent n s ∧ s.card + d = alpha n}
+def P66.count : ℕ → ℕ → ℕ :=
+fun n d => (family n d).card
+def P66.coefficient : ℕ → ℕ → ℕ → ℚ :=
+fun d a j => tableCoeff a (generate d a) Prod.fst Prod.snd j
+'P66.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P66.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P66.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P66.independence_number' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P66.degree_generated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P66.early' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P66.exception_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P66.tableCoeff_eq' depends on axioms: [propext, Classical.choice, Quot.sound]

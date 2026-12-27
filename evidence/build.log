@@ -1,0 +1,284 @@
++ git -C .lake/packages/mathlib rev-parse HEAD
++ git -C .lake/packages/mathlib status --porcelain --untracked-files=no
+dependency mathlib 0df444a360eaa60ab8c11dca51a86af692955474
++ git -C .lake/packages/plausible rev-parse HEAD
++ git -C .lake/packages/plausible status --porcelain --untracked-files=no
+dependency plausible b7eb3304aeae834b12dda98993a37f6a41f6f0bb
++ git -C .lake/packages/LeanSearchClient rev-parse HEAD
++ git -C .lake/packages/LeanSearchClient status --porcelain --untracked-files=no
+dependency LeanSearchClient 5f4d51b81cbd3f6b32b156bfad9056621a040404
++ git -C .lake/packages/importGraph rev-parse HEAD
++ git -C .lake/packages/importGraph status --porcelain --untracked-files=no
+dependency importGraph 16f02aa7642864af59f1ff0e384a015994db9118
++ git -C .lake/packages/proofwidgets rev-parse HEAD
++ git -C .lake/packages/proofwidgets status --porcelain --untracked-files=no
+dependency proofwidgets 4be2e3d5087eeb272cf5a8853b8f9dd025ef5957
++ git -C .lake/packages/aesop rev-parse HEAD
++ git -C .lake/packages/aesop status --porcelain --untracked-files=no
+dependency aesop 3448c0bcc5ce01b2d1546e483ec3620e32df3d0e
++ git -C .lake/packages/Qq rev-parse HEAD
++ git -C .lake/packages/Qq status --porcelain --untracked-files=no
+dependency Qq 92c15be17b7caf78c2ad767ec40f89052d908d81
++ git -C .lake/packages/batteries rev-parse HEAD
++ git -C .lake/packages/batteries status --porcelain --untracked-files=no
+dependency batteries 4488d40d070b9700d4d5a6aa342f0d40c31b2a2d
++ git -C .lake/packages/Cli rev-parse HEAD
++ git -C .lake/packages/Cli status --porcelain --untracked-files=no
+dependency Cli 6130a47896ce867c6a4a55373441e59e565bad0f
++ lean --version
+Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+source Original 07abfd34f16ed5e89caddc8743f826a6951ec7aa47bbfe2e888659dc2e038703
++ lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/Original.olean Original.lean
+compiled Original
+source Arc 8dd115699a68265c5150c44ce45d87cdb4a2eadf3734cabc89bfa4c09ec8d1cb
++ lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/Arc.olean Arc.lean
+'P66.arcEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P66.rowEquiv' depends on axioms: [propext, Quot.sound]
+'P66.arc_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P66.ordinary_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P66.diameter_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P66.oddOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P66.oddTop_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P66.arcFamilyEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Arc
+source Tail 6227b149c73dbc0f8c4368163ecedeaf3ce9a8b556244c0f76c323fe223759a5
++ lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/Tail.olean Tail.lean
+'P66.Term.weight_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P66.eval_tablePoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P66.degree_tablePoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P66.eval_tablePoly_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P66.tableEval_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Tail
+source Representative 8ff67d1f4b6ae5e3f01194d43c184daa4ce2c492cae700dda7ce3475520e85bb
++ lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/Representative.olean Representative.lean
+'P66.Layout.mem_enumerate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P66.mem_representatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P66.mem_generate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P66.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P66.tableCount_generate' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Representative
+source Actual 81c11b87c547f0f9a049e19e611f84f60999531b194d1d18e5f3f779c3889d36
++ lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/Actual.olean Actual.lean
+'P66.actual_capacity' depends on axioms: [propext, Quot.sound]
+'P66.actual_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P66.actualEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P66.actual_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Actual
+source Vertical cc5957327471b91d6eb242c153af701f544a67d1bbd3c68becccc3098a1ceeae
++ lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/Vertical.olean Vertical.lean
+compiled Vertical
+source VFiber d648f33cf0a01b14f976664589d086d81911bcb4ef0548f1374196fb0730079b
++ lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/VFiber.olean VFiber.lean
+compiled VFiber
+source RingWord e2f942f24c5cab45e8f3686e2e9e4e65002bf3c9eebe9262a60a07fd74515552
++ lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/RingWord.olean RingWord.lean
+compiled RingWord
+source Pair b597b9bbd900abd514b600676415f5243e1a92ab2d4da04dc59281927dec75a5
++ lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/Pair.olean Pair.lean
+compiled Pair
+source Classify 8ab22a92d7607fd23c996b027c2dd64d6d561a58c3d38007ffc33558058fcd87
++ lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/Classify.olean Classify.lean
+compiled Classify
+source Runs efe7e679bdb7e6a871295adf3d44019016c070a26245040d662b0df510d1681e
++ lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/Runs.olean Runs.lean
+compiled Runs
+source Stretch 89439b30e34137c266a23df153f4ac2903083a3be3ff8d467f4596590348e473
++ lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/Stretch.olean Stretch.lean
+compiled Stretch
+source LayoutRun 30a18a3a876f32f84be3884bacc314c650aaca89e537e73fd8f01626df358ce0
++ lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/LayoutRun.olean LayoutRun.lean
+compiled LayoutRun
+source Remainder f1d63211db02a04888b4b04bca40c0e47c897d86e4ab832e719ac53f774b950e
++ lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/Remainder.olean Remainder.lean
+compiled Remainder
+source Marks 461d438adb3bba19a3e7914782c7c7bec829b23d7bd3cf4b0b84b07fc058b2fc
++ lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/Marks.olean Marks.lean
+compiled Marks
+source Partition 884e002523e347df124d037d4d189946b541d1f4ad39d9c5088b7e0765fe5d9f
++ lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/Partition.olean Partition.lean
+compiled Partition
+source Composition 52c706602049aa4495cda61eb1579a96c267b506765e04df688b068c5f991d07
++ lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/Composition.olean Composition.lean
+'P66.mem_posLists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P66.card_posLists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P66.Term.mem_lengthPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P66.Term.card_lengthPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Composition
+source RunCount 717a25b7baac525e261ea7b9288f6a318ab0658cc0a7944527afda3681051773
++ lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/RunCount.olean RunCount.lean
+'P66.LayoutRun.fiber_compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P66.LayoutRun.runEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P66.LayoutRun.sum_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P66.LayoutRun.vWeight_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled RunCount
+source HorizontalCore 0a276e511d71d90faeeb2b0be88a8497d385d9b608b822eeb1af09a8b2c2bdce
++ lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/HorizontalCore.olean HorizontalCore.lean
+compiled HorizontalCore
+source Horizontal 8a74603a68a2b055cef1d21367033d91f54ff935af40412f82779137d13d7ba7
++ lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/Horizontal.olean Horizontal.lean
+'P66.Rep.adjacent_zero_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P66.Rep.stretch_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P66.Rep.stretch_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P66.Rep.stretch_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P66.Rep.marks_stretch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P66.Rep.deficits_stretch_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P66.Rep.key_stretch' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Horizontal
+source HorizontalInverse 0e8e7dec723716156a174f0a2ef264268888872ca3f109ee20b70079a41ae1bd
++ lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/HorizontalInverse.olean HorizontalInverse.lean
+'P66.Rep.stretch_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P66.Rep.contract_stretch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P66.Horizontal.fillingsEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P66.Horizontal.card_fillings' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled HorizontalInverse
+source Gap b7cac24c056aee4d1a800e5fe83f61643fbaecab82ba6a872cd1ea95c396d39e
++ lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/Gap.olean Gap.lean
+compiled Gap
+source HSum 39f998d9acde7e8077bab2b810aefe61d8718fce06961c40f5e3de00685808b1
++ lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/HSum.olean HSum.lean
+'P66.HSum.card_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P66.HSum.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P66.HSum.valid_of_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P66.HSum.weight_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P66.HSum.table_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled HSum
+source WidthSum 6f0c5b6970afceef5b3704c5da93714d13cd38585a5d914d82a8942a3b32fd8f
++ lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/WidthSum.olean WidthSum.lean
+compiled WidthSum
+source Contract fc2d9ea3d02dc06ec1a11fe414f0257c8444006f6d9086ce2885456c26153648
++ lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/Contract.olean Contract.lean
+compiled Contract
+source Join e1bb6e4a840f8c94f6a7fcb4f73b2619a153a0b2ffa246e6c70318e35b064731
++ lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/Join.olean Join.lean
+compiled Join
+source Main 7034f14933963cce5e792d161fa25b353325853e5923eade6096be3f937e349a
++ lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/Main.olean Main.lean
+'P66.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P66.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P66.early' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P66.exception_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Main
+source Statement 9854dd12bcca97dda6d0d8b98773c0959c7b7d18293784c6afd76e37aa1ea25f
++ lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/Statement.olean Statement.lean
+compiled Statement
+source Attainment 9bd3e27f9bcb8cbf7689a53cd2df41335d43265798e1981fcea55f2bfa7786de
++ lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/Attainment.olean Attainment.lean
+compiled Attainment
+source Coeff 79edd51b49053386dc891582063b9f856e10ac078fd8c2e3b9dae1071933881c
++ lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/Coeff.olean Coeff.lean
+'P66.tableCoeff_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P66.tableCoeff_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Coeff
+source Solution 6bfaff29c75bbad82abd699b09bcfe88d1f06d927f02df4d4b2a124eb24d8af8
++ lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/Solution.olean Solution.lean
+'P66.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Solution
++ lean -j1 -DwarningAsError=true ../verification/Targets.lean
+def P66.CycleCountStatement : (ℕ → Tables) → (ℕ → ℕ → ℕ → ℚ) → Prop :=
+fun build coeffs =>
+  (∀ (n : ℕ),
+      3 ≤ n →
+        (∃ S ⊆ vertices n, independent n S ∧ S.card = n * (n / 2) / 2) ∧
+          ∀ T ⊆ vertices n, independent n T → T.card ≤ n * (n / 2) / 2) ∧
+    ∀ (d : ℕ),
+      (∀ (n : ℕ),
+          3 ≤ n →
+            exactValue (build d) n =
+              {s ∈ (Finset.powersetCard 2 (Finset.range n)).powerset |
+                  independent n s ∧ s.card + d = n * (n / 2) / 2}.card) ∧
+        (∀ a < 4,
+            (tailPoly (build d) a).natDegree ≤ 4 * d + 2 ∧ ∀ (j : ℕ), coeffs d a j = (tailPoly (build d) a).coeff j) ∧
+          (∀ (n : ℕ), 4 * d + 4 ≤ n → Polynomial.eval (↑n) (tailPoly (build d) (n % 4)) = ↑(count n d)) ∧
+            (∀ (n v : ℕ), (n, v) ∈ prefixValues (build d) d ↔ 3 ≤ n ∧ n < 4 * d + 4 ∧ v = count n d) ∧
+              ∀ (n v : ℕ),
+                (n, v) ∈ exceptions (build d) d ↔
+                  3 ≤ n ∧ v = count n d ∧ ↑v ≠ Polynomial.eval (↑n) (tailPoly (build d) (n % 4))
+def P66.Claim : Prop :=
+CycleCountStatement generate coefficient
+def P66.vertices : ℕ → Finset (Finset ℕ) :=
+fun n => Finset.powersetCard 2 (Finset.range n)
+def P66.independent : ℕ → Finset (Finset ℕ) → Prop :=
+fun n s => ∀ x ∈ s, ∀ y ∈ s, delta x y ∉ edges n
+def P66.edges : ℕ → Finset (Finset ℕ) :=
+fun n => Finset.image (fun i => {i, (i + 1) % n}) (Finset.range n)
+def P66.delta : Finset ℕ → Finset ℕ → Finset ℕ :=
+fun x y => x \ y ∪ y \ x
+def P66.family : ℕ → ℕ → Finset (Finset (Finset ℕ)) :=
+fun n d => {s ∈ (vertices n).powerset | independent n s ∧ s.card + d = alpha n}
+def P66.count : ℕ → ℕ → ℕ :=
+fun n d => (family n d).card
+def P66.coefficient : ℕ → ℕ → ℕ → ℚ :=
+fun d a j => tableCoeff a (generate d a) Prod.fst Prod.snd j
+'P66.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P66.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P66.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P66.independence_number' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P66.degree_generated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P66.early' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P66.exception_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P66.tableCoeff_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lean -j1 -DwarningAsError=true ../verification/Inspect.lean
+audited 2121 da314fdfd30de815853ac86fbc2d493f686a2c1d9a01b0fa7b1a1142392595a3
++ leanchecker --verbose Original
+replaying Original
++ leanchecker --verbose Arc
+replaying Arc
++ leanchecker --verbose Tail
+replaying Tail
++ leanchecker --verbose Representative
+replaying Representative
++ leanchecker --verbose Actual
+replaying Actual
++ leanchecker --verbose Vertical
+replaying Vertical
++ leanchecker --verbose VFiber
+replaying VFiber
++ leanchecker --verbose RingWord
+replaying RingWord
++ leanchecker --verbose Pair
+replaying Pair
++ leanchecker --verbose Classify
+replaying Classify
++ leanchecker --verbose Runs
+replaying Runs
++ leanchecker --verbose Stretch
+replaying Stretch
++ leanchecker --verbose LayoutRun
+replaying LayoutRun
++ leanchecker --verbose Remainder
+replaying Remainder
++ leanchecker --verbose Marks
+replaying Marks
++ leanchecker --verbose Partition
+replaying Partition
++ leanchecker --verbose Composition
+replaying Composition
++ leanchecker --verbose RunCount
+replaying RunCount
++ leanchecker --verbose HorizontalCore
+replaying HorizontalCore
++ leanchecker --verbose Horizontal
+replaying Horizontal
++ leanchecker --verbose HorizontalInverse
+replaying HorizontalInverse
++ leanchecker --verbose Gap
+replaying Gap
++ leanchecker --verbose HSum
+replaying HSum
++ leanchecker --verbose WidthSum
+replaying WidthSum
++ leanchecker --verbose Contract
+replaying Contract
++ leanchecker --verbose Join
+replaying Join
++ leanchecker --verbose Main
+replaying Main
++ leanchecker --verbose Statement
+replaying Statement
++ leanchecker --verbose Attainment
+replaying Attainment
++ leanchecker --verbose Coeff
+replaying Coeff
++ leanchecker --verbose Solution
+replaying Solution
+PASS 31 compiled and replayed 2121 types and axiom closures
