@@ -1,0 +1,589 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[width=154mm,height=237mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+% Preserve extensible parentheses when copying binomial coefficients.
+\ifdefined\pdfglyphtounicode
+  \pdfglyphtounicode{parenleftbig}{0028}
+  \pdfglyphtounicode{parenrightbig}{0029}
+  \pdfglyphtounicode{parenleftbigg}{0028}
+  \pdfglyphtounicode{parenrightbigg}{0029}
+\fi
+\hypersetup{pdftitle={Counting independent sets at fixed deficit in the two-token graph of a cycle},
+ pdfauthor={Bowen Zuo and Xiaojuan Luo},
+ pdfsubject={Graph enumeration and independence polynomials},
+ pdfkeywords={token graph, cycle, independent set, quasipolynomial}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ind}[1]{\mathbf{1}_{\{#1\}}}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\title{Counting independent sets at fixed deficit\\in the two-token graph of a cycle}
+\author{\textsc{Bowen Zuo}\qquad \textsc{Xiaojuan Luo}\\
+\small\itshape East China University of Science and Technology, Shanghai, China\\
+\small\texttt{blackwhitez246@gmail.com}\quad\small\texttt{luoxj@ecust.edu.cn}\\
+\small Correspondence to Xiaojuan Luo}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+The maximum independent sets in the two-token graph of a labelled
+cycle are known. We count the independent sets whose size falls short
+of the maximum by a prescribed integer $d\geq 0$. For cycle lengths
+$n\geq 4d+4$, the count on each residue class modulo four is a
+polynomial in $n$ of degree at most $4d+2$. A finite construction
+depending only on $d$ gives all four polynomials and every earlier
+value. We group consecutive distance levels in pairs. We shorten runs of full
+pairs and then intervals of columns shared by all remaining levels. The two lists
+of lengths can be chosen independently. Pairing the arrays that
+differ by an initial run gives the stated threshold even when that
+run has length zero.
+\end{abstract}
+
+\section{One step below the maximum}
+
+Place two indistinguishable tokens on distinct vertices of a pentagon.
+We want a collection of positions in which no single slide along an
+edge takes one member to another. How large can such a collection be? The five sides give a largest
+collection. Deleting one side gives five collections of size four.
+There are ten more, none of which can be extended to a largest
+collection.
+
+To see where they come from, label the vertices modulo five. Write
+$L_x=\{x,x+1\}$ for a side and $U_x=\{x,x+2\}$ for a diagonal.
+A diagonal $U_x$ excludes the sides $L_x,L_{x+1}$ and the two
+diagonals $U_{x\pm2}$. The diagonals thus form a cycle of length five
+under the slide relation. We can choose at most two of them. Choosing
+one leaves exactly three available sides. Choosing two requires a pair
+$U_x,U_{x+1}$ and leaves exactly two sides. Each choice of one or two
+diagonals therefore gives a unique collection of size four. Each case
+occurs five times. Only the collection of all sides reaches size five.
+
+For $n\geq3$, let $C_n$ be the cycle on $\mathbb Z/n\mathbb Z$ with
+edges of difference $\pm1$. The vertices of its \emph{two-token graph}
+$F_2(C_n)$ are the unordered pairs of distinct labels. Two pairs are
+adjacent if their symmetric difference is an edge of $C_n$. They then
+share one endpoint, and the other endpoint makes exactly one slide.
+We count independent sets of this graph, including those that admit
+further vertices. A rotation counts separately precisely when it
+changes the set.
+
+Put $k=\lfloor n/2\rfloor$. By de Alba et al.\
+\cite[Theorem~1.3]{alba}, the independence number is
+$\alpha=\lfloor nk/2\rfloor$. For a graph $G$, let
+$I(G,x)=\sum_{S}x^{|S|}$, where $S$ ranges over its independent sets.
+For each integer $d\geq0$ define
+\[
+ f_d(n)=[x^{\alpha-d}]I(F_2(C_n),x).
+\]
+Equivalently, we require $|S|+d=\alpha$. The empty set counts once
+when $d=\alpha$, and $f_d(n)=0$ when $d>\alpha$.
+Rivera \cite[Theorem~1.1 and Corollary~1.2]{rivera} classified the
+maximum sets. Thus $f_0(n)=n$ for $n\equiv3\pmod4$ and $f_0(n)=1$
+otherwise. For example, $F_2(C_3)$ is a triangle, so
+$f_0(3)=3$, $f_1(3)=1$ and $f_2(3)=0$.
+
+The pentagon gives $f_0(5)=1$ and $f_1(5)=15$. We ask how a coefficient at a fixed distance
+from the leading term varies as the underlying cycle grows.
+This is a question about coefficients of fixed codegree in the sense
+of Bogart and Woods \cite[Section~1]{bogart}. In our setting the
+degree in $x$ grows quadratically with the cycle length. We compute a chosen coefficient without having to find the
+whole independence polynomial.
+
+\begin{theorem}\label{thm:main}
+For every integer $d\geq0$ one can construct a finite table depending
+only on $d$ that gives $f_d(n)$ for every $n\geq3$. From the same
+table one can compute the coefficients of four polynomials
+$Q_{d,a}\in\mathbb Q[X]$, $0\leq a<4$, of degree at most $4d+2$, with
+\[
+ f_d(n)=Q_{d,a}(n)\qquad
+ (n\equiv a\pmod4,\quad n\geq4d+4).
+\]
+The construction lists all earlier values and identifies exactly
+those that differ from the corresponding polynomial.
+\end{theorem}
+
+In particular, if $n=4q+a$ with $0\leq a<4$, the formula applies
+through deficit $q-1$. We make no minimality claim for the period or
+the threshold.
+
+The main difficulty is that both the number of possible distances
+between tokens and the number of positions at each distance grow with
+$n$. Pairing consecutive distances leaves at most $d$ pairs below
+capacity. This bounds the number of changes between full pairs.
+Within a deficient pair, a second obstruction remains. Its choices
+of positions constrain the neighbouring pairs, so shortening each
+pair separately loses information. We mark the columns where
+alternation fails and shorten only intervals common to the entire
+array. It remains to count two lists of lengths.
+One of their sums can vanish at the threshold, a case we treat
+separately in Section~\ref{sec:tail}.
+
+\section{Distances and local deficits}\label{sec:rows}
+
+We use the distance levels of Rivera
+\cite[Proposition~3.1 and Lemmas~3.2--3.3]{rivera}.
+We give the details needed to retain the constraints between levels
+even when several of them fall short of capacity.
+
+In row $j$, where $1\leq j\leq k$, write $V(j,x)=\{x,x+j\}$.
+Use the shorter clockwise arc to choose its start $x$. If $2j=n$,
+use $0\leq x<k$ and call this entry a diameter $D_x$. Every other
+row has $n$ entries and will be called a long row. This gives each
+vertex exactly one position.
+
+Sliding inwards from $V(j+1,x)$ reaches $V(j,x)$ or $V(j,x+1)$.
+For a diameter use both starts $x$ and $x+k$ in this rule.
+In the reverse direction a lower start $y$ sees upper starts $y$
+and $y-1$ in the next long row. For instance, in $C_9$ the vertex
+$V(2,0)$ conflicts with $V(3,8)$ and permits $V(3,1)$.
+For odd $n$, an outward slide from row $k$ reverses the short arc
+and changes the start by $\pm k$. This gives one cycle since
+$2k\equiv-1\pmod n$. An inward slide from row one would collide
+with the other token. This exhausts the possible slides.
+
+Write
+\[
+ n=4q+a,\quad 0\leq a<4,\qquad
+ k=2q+\lfloor a/2\rfloor,\qquad m=q-\ind{a=0}.
+\]
+Here $\ind{E}$ is one if $E$ holds and zero otherwise. Starting with row one, group the first $2m$ rows into $m$
+\emph{ordinary pairs}. Within each pair write $L$ for the lower row
+and $U$ for the upper. The edges between them form the cycle
+\[
+ L_0,U_0,L_1,U_1,\ldots,L_{n-1},U_{n-1},L_0.
+\]
+Its capacity is $n$, since each selected entry forces its successor
+to be absent. Equality forces alternation, so a full pair consists
+of one whole side. When $a=1$ the top cycle also lies in the last
+upper row, ruling out the full upper side there.
+
+\begin{center}
+\begin{tabular}{cc l c}
+\toprule
+$a$ & $m$ & Rows above the ordinary pairs & Capacity of these rows\\
+\midrule
+0 & $q-1$ & Long row and diameters & $2k$\\
+1 & $q$ & None & $0$\\
+2 & $q$ & Diameters & $k$\\
+3 & $q$ & Odd top cycle & $k$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For $a=0$ call the last two rows the \emph{folded pair}. The triples
+$L_i,L_{i+k},D_i$, $0\le i<k$, partition it. Each contributes at
+most two entries, with equality only for the two lower ones. This
+bound uses only two of the four neighbours of each diameter.
+All four must be checked for independence. At $n=4$, for example,
+$F_2(C_4)=K_{4,2}$, and choosing $D_0$ rules out $L_1,L_3$ as well.
+
+The capacities sum to $qn+\ind{a\geq2}k=\alpha$.
+Choose every ordinary lower side and, when present, the folded lower
+side. For $a=2$ add all diameters. For $a=3$ add the top starts
+$0,\ldots,k-1$, whose differences avoid $\pm k$ modulo $n$.
+Each interface between groups has an empty side, proving attainment.
+The \emph{deficit} of each group is its capacity less its occupancy.
+These nonnegative integers sum to $d$ precisely for the sets we seek.
+
+For example, at $n=8$ a selected diameter forces both lower entries
+to be absent in its triple and in the next triple. It costs at least
+two units of deficit. At deficit one, either the ordinary pair or
+the folded pair is full. A full ordinary upper side would exclude
+the entire folded lower side, costing eight omissions. A full folded lower side excludes
+the ordinary upper side. Hence exactly one entry is missing from
+rows one and three together, giving $f_1(8)=16$.
+
+\section{Reducing the array}\label{sec:reduce}
+
+\subsection{Runs of full pairs}
+
+Let $r$ ordinary pairs have positive deficit. Keep all $r$ in order,
+even if two successive ones agree entry by entry. Since $r\leq d$,
+it suffices to describe the $r+1$ intervals of full pairs, including
+the two ends. A full upper side cannot be followed immediately by
+a full lower side. The facing rows would conflict at every start.
+Each interval therefore consists of a run of lower sides followed by
+a run of upper sides. Either run may be empty.
+
+\begin{lemma}\label{lem:run}
+Replace each nonempty run by one copy of its full pair. This preserves
+legality and all positive deficits. Assigning a positive length to each retained run
+restores a legal array with the same positive deficits.
+\end{lemma}
+\begin{proof}
+Two copies of a full pair have an empty row at their common interface.
+The two outer rows of the run remain unchanged. When $a=1$ the
+top cycle is tested on the last copy, whose upper row is unchanged.
+Thus deleting or inserting copies changes no outside constraint.
+Every copy has deficit zero. The positive deficits locate the
+intervening pairs uniquely, and the full sides distinguish the runs.
+\end{proof}
+
+With $h$ nonempty runs there are at most
+$2(r+h)+2\leq6d+6$ rows, since $h\leq2r+2$.
+Two adjacent deficient pairs may have identical omissions.
+Merging them would change the deficit. Each copy of a full pair,
+on the other hand, contributes zero. We can now vary the width
+independently of the reduced height. The intermediate arrays need
+satisfy only the local rules that follow.
+
+\subsection{Columns and the boundary}
+
+Use a bit for membership. At width $K\geq1$ put
+$N=2K+(a\bmod2)$. Split each long row into two bands and append $T$ when $a$ is odd.
+The cyclic order is
+\[
+ \underbrace{A_0,\ldots,A_{K-1}}_{\text{starts }0,\ldots,K-1},
+ \quad\underbrace{B_0,\ldots,B_{K-1}}_{\text{starts }K,\ldots,2K-1}
+ \quad\text{and, in odd order, } T\text{ at }2K .
+\]
+Column $i$ contains $A_i,B_i$ from every long row and $D_i$ from
+the diameter row if present. Keep column $K-1$ and all extra entries
+fixed throughout the reduction. Here and below a nonfinal column has index $i<K-1$.
+
+Forbid two selected ends on each of the following edges.
+\begin{enumerate}
+\item Across adjacent long rows join each upper position to the lower
+position with the same start and to its cyclic successor, including
+the transitions between bands.
+\item If a diameter row has a lower neighbour, join $D_i$ to the
+two bands of that row at both $i$ and $(i+1)\bmod K$.
+\item On an odd top row use
+\[
+ A_iB_i\ (0\leq i<K),\qquad A_iB_{i+1}\ (0\leq i<K-1),
+ \qquad A_{K-1}T,\quad TB_0 .
+\]
+\end{enumerate}
+Indeed adding $K$ modulo $2K+1$ takes $A_i$ to $B_i$ and
+$B_{i+1}$ to $A_i$. It takes $B_0$ to $T$ and $T$ to $A_{K-1}$.
+At $K=1$ the odd top is a triangle and no column can be repeated.
+A repeated prohibition at a diameter has no further effect.
+
+Use capacities $N$ per ordinary pair, $2K$ for the folded pair,
+and $K$ for a remaining single row. The cycle and triple bounds
+of Section~\ref{sec:rows} still apply. At $a=1$ require at least one
+ordinary pair. In all residues the actual graph rules are recovered
+when $K=k$ and there are $m$ ordinary pairs.
+
+\subsection{Where alternation fails}
+
+If the selected vertices form an independent set of size $w$ in a cycle of length $M$, exactly
+$M-2w$ edges have two unselected ends. Indeed the two edges at
+each selected vertex are distinct from those at every other selected
+vertex. Call an edge with two unselected ends an \emph{empty edge}.
+In the absence of empty edges the bits alternate.
+
+In each ordinary pair put a mark in the column of $x$ for each
+empty edge $L_xU_x$ or $U_xL_{x+1}$, reading starts modulo $N$.
+Charge a mark from $T$ to the final column. A pair of deficit $e_i$
+contributes $2e_i$ marks. The marks from different pairs are added
+in the same columns.
+
+Let $e$ denote the deficit above the ordinary pairs. Use the
+following additional marks, with letters in arithmetic expressions
+denoting bits.
+\begin{itemize}
+\item For $a=0$ add $2-L(A_i)-L(B_i)-D_i$ in column $i$.
+A selected diameter forces both lower bits to vanish, giving one
+mark. Otherwise the contribution counts missing lower entries.
+The sum is $e$.
+\item For $a=1$ add nothing. For $a=2$ add $1-D_i$ in column $i$,
+giving $e$ marks in total.
+\item For $a=3$ mark each empty edge of the top cycle. Charge
+$A_iB_i$ and $A_iB_{i+1}$ to $i$, and both edges incident with
+$T$ to the final column. This gives $2e+1$ marks.
+\end{itemize}
+All contributions are nonnegative. Thus the number $p$ of marked
+\emph{nonfinal} columns satisfies
+\begin{equation}\label{eq:marks}
+ p\leq\text{total number of marks}\leq 2d+\ind{a=3}.
+\end{equation}
+Only the presence of a mark matters for deciding where to shorten
+the array. Several marks may occupy one column.
+
+\begin{lemma}\label{lem:col}
+Two consecutive unmarked nonfinal columns agree in every bit.
+Repeating an unmarked nonfinal column, or deleting the right member
+of such an adjacent pair, preserves legality and every local deficit.
+The marks retain their order and multiplicities.
+\end{lemma}
+\begin{proof}
+For either band of an ordinary pair, write $L_i,U_i$ for its two
+bits at a nonfinal index $i$. In an unmarked column,
+\[
+ L_i+U_i=1=U_i+L_{i+1}.
+\]
+Hence $L_i=L_{i+1}$, and the upper bits agree too if $i+1$ is
+also unmarked and nonfinal. On a single odd top row use
+$A_i+B_i=1=A_i+B_{i+1}$ instead. An unmarked folded triple is
+$(1,1,0)$ and an unmarked lone diameter is selected.
+These cases account for every bit.
+
+Write $C$ for the column to repeat, $C'$ for its copy and $Y$ for
+its old successor, possibly the final column. The change is
+\[
+ \cdots\ C\longrightarrow Y\ \cdots
+ \quad\longleftrightarrow\quad
+ \cdots\ C\longrightarrow C'\longrightarrow Y\ \cdots .
+\]
+Each new diagonal from $C$ to $C'$ repeats a same-index test.
+This includes edges across different pairs, the two bands below a
+diameter and the odd top edge from $A_i$ to $B_{i+1}$. Thus the
+new tests hold. Wherever a diagonal is used to count empty edges,
+its same-index edge has exactly one selected end. It adds no mark.
+When $n\equiv1\pmod 4$, the top diagonal only tests independence. Both its ends may be unselected.
+The outgoing tests from $C'$ to $Y$ are the former ones from $C$.
+Incoming edges and the transitions at the ends of the bands are
+unchanged.
+
+Each ordinary pair gains one selected cell per band. The folded pair
+gains two lower cells, and a remaining single row gains one cell.
+These gains equal the changes in capacity. Conversely, when deleting
+$C'$ the tests from $C$ to $Y$ agree with the old tests from $C'$
+to $Y$ by bitwise equality. In particular $C$ stays unmarked.
+Marks to the right merely shift with their columns.
+\end{proof}
+
+A \emph{gap} is a maximal nonempty sequence of unmarked nonfinal
+columns. Retain one column per gap. If there are $u$ gaps, then
+\[
+ u\leq p+1,\qquad K=p+u+1\leq 2p+2\leq4d+4.
+\]
+The last summand in $p+u+1$ accounts for the final column, even if
+it is unmarked. Equality of bits alone never authorises a deletion.
+
+\section{Counting the expansions}\label{sec:count}
+
+\subsection{A finite table}
+
+For fixed $d$ and $a$, form the following list of reduced arrays.
+The construction depends on neither the eventual width nor the
+eventual number of ordinary pairs.
+\begin{enumerate}
+\item Choose $0\leq r\leq d$. In each of the $r+1$ intervals choose
+which of the lower and upper runs occur. Use one pair per chosen
+run in the prescribed order, leaving the $r$ deficient pairs in
+between. Append the rows specified in Section~\ref{sec:rows}.
+Exclude an empty layout for $a=1$.
+\item For each $1\leq K\leq4d+4$ assign bits to the free entries,
+including any extra positions. Check every edge of
+Section~\ref{sec:reduce}, the prescribed full sides and strict
+positivity of the $r$ designated deficits. Require total deficit $d$.
+\item Compute the marks and reject adjacent unmarked nonfinal
+columns. Retain each remaining array once. Record $r,h,p,u$ and
+let $c_{a,r,h,p,u}$ count the arrays with these indices.
+\end{enumerate}
+Here $u$ is the number of unmarked nonfinal columns \emph{after}
+reduction. Different arrays with the same indices all contribute.
+For $a=0$ also keep a subtotal for arrays lacking the initial lower
+run. We use it only when forming the polynomial.
+
+There are $2r+2$ optional runs. Over all residues the number of
+layouts is at most
+\[
+ 4\sum_{r=0}^{d}4^{r+1}
+ \leq 4\sum_{r=0}^{d}\binom dr4^{r+1}=16\cdot5^d.
+\]
+Each layout has at most $6d+6$ rows of at most $8d+9$ bits each.
+Thus $16\cdot5^d(4d+4)2^{(6d+6)(8d+9)}$ bounds the number of
+trial assignments. This coarse bound concerns finiteness alone.
+
+\subsection{The two length lists}
+
+For $t\in\mathbb Z$ and $s\in\mathbb Z_{\geq0}$, let $P(t,s)$ count ordered lists of
+$s$ positive integers of sum $t$. Choosing $s-1$ cuts gives
+\[
+ P(t,s)=
+ \begin{cases}
+ 1 & (t,s)=(0,0),\\
+ \binom{t-1}{s-1} & t\geq s\geq1,\\
+ 0 & \text{otherwise}.
+ \end{cases}
+\]
+In particular a negative sum is impossible even for an empty list.
+
+\begin{proposition}\label{prop:exact}
+For $n=4q+a\geq3$ and $d\geq0$ the table gives
+\begin{equation}\label{eq:exact}
+ f_d(n)=\sum_{r,h,p,u} c_{a,r,h,p,u}\,
+               P(m-r,h)\,P(k-p-1,u).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Given a labelled independent set, first shorten the full runs and
+then the gaps. Lemmas~\ref{lem:run} and~\ref{lem:col} give a retained
+array. The runs account for the $m-r$ full pairs. The gaps account
+for all columns except the $p$ marked nonfinal ones and the final
+one. Their lengths therefore sum to $k-p-1$.
+
+Conversely, choose an array and two lists counted by the indicated
+factors. Restore the gaps first, in order from left to right. The
+result has width $k$, and the deficits of the designated pairs are
+still positive. Restore the full runs from the bottom upwards.
+They add no marks. In particular either length list can be chosen
+without restricting the other. There are now $m$ ordinary pairs.
+For $a=0,1,2,3$ the respective heights are
+$2m+2,2m,2m+1,2m+1$, each equal to $k$ in its residue class.
+The edge tests now describe exactly $F_2(C_n)$.
+
+The positive deficits and full sides recover the locations and
+lengths of the runs. The marks in the resulting array then determine
+the gaps and their lengths. Reducing an expansion thus returns the
+same array and lists. Expanding a reduction restores each bit at
+its original label. This proves the formula.
+\end{proof}
+
+For example, a trial with just diameters in residue two has $r=h=0$.
+A genuine order in this class has $q\geq1$, so $P(q,0)=0$ removes
+the trial. The same argument by reconstruction covers all
+incompatible dimensions.
+
+\subsection{Why the columns must be shared}
+
+Take $n=12$ and $d=2$. Select all starts on rows one, three and
+five except for one omission on each of the first two selected rows.
+The other rows are empty. There are $36-2=34$ selected positions
+and no edges between them.
+An omission at $x=2$ or $3$ produces empty edges in columns $x-1$
+and $x$. Column five is the final column.
+
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+Omissions on rows 1 and 3 & Marks in columns 0 to 4 & $p$ & Gap lengths\\
+\midrule
+$(2,2)$ & $(0,2,2,0,0)$ & 2 & $(1,2)$\\
+$(3,3)$ & $(0,0,2,2,0)$ & 2 & $(2,1)$\\
+$(2,3)$ & $(0,1,2,1,0)$ & 3 & $(1,1)$\\
+$(3,2)$ & $(0,1,2,1,0)$ & 3 & $(1,1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first two sets reduce to the same array, with $m=r=2$ and $h=0$. Its weight is
+$P(0,0)P(3,2)=2$. Allowing each row to choose its own gap lengths
+would give four expansions. The two mixed choices have three marked
+columns, so they belong elsewhere in the sum. Moreover their reduced
+arrays differ in which row contains each omission. Both have
+$(a,r,h,p,u)=(0,2,0,3,2)$, showing why the multiplicity in
+\eqref{eq:exact} is necessary.
+
+\section{The polynomial range}\label{sec:tail}
+
+Put $B_{-1}(X)=0$, $B_0(X)=1$ and
+\[
+ B_j(X)=\frac{X(X-1)\cdots(X-j+1)}{j!}\qquad(j\geq1).
+\]
+For $t\geq1$, $P(t,s)=B_{s-1}(t-1)$ for every $s\geq0$.
+This includes $s=0$ by definition and $s>t$ by a zero factor.
+The restriction $t\geq1$ matters. At $n=4$ and $d=0$ the folded
+pair alone attains the maximum and $m=r=0$. For zero and one run
+the true weights are $P(0,0)=1$ and $P(0,1)=0$. The proposed
+polynomial values are $B_{-1}(-1)=0$ and $B_0(-1)=1$.
+Their sum is right. We show that this compensation is systematic.
+
+\begin{lemma}\label{lem:pair}
+For $a=0$ the retained arrays occur in pairs differing in the
+presence of the initial lower run. If there are $j$ other runs
+and $t=m-r\geq0$, the combined vertical weight is $B_j(t)$.
+\end{lemma}
+\begin{proof}
+When the initial lower run is absent, insert a full lower pair
+at the bottom. Its upper side is empty and it has no neighbour below.
+It contributes no marks or deficit. Removing this pair reverses
+the operation, since the folded pair always remains. Hence $r,p,u$
+and all other runs agree between the two arrays.
+
+Allow the initial length to be nonnegative and require the other
+$j$ lengths to be positive. Their first positions are an arbitrary
+$j$-subset of the $t$ available positions, in increasing order.
+The initial length counts the positions before the first chosen one.
+For $j=0$ it takes all $t$ positions. Consequently
+\[
+ P(t,j)+P(t,j+1)=\binom tj=B_j(t).
+\]
+The corresponding polynomial identity is
+$B_{j-1}(t-1)+B_j(t-1)=B_j(t)$ by Pascal's identity for $j>0$,
+and by $0+1=1$ for $j=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Proposition~\ref{prop:exact} already gives every value. Suppose now
+that $n\geq4d+4$, so $q\geq d+1$. By \eqref{eq:marks},
+\[
+ k-p-1\geq 1+\lfloor a/2\rfloor-\ind{a=3}\geq1.
+\]
+For $a\ne0$ we have $m-r=q-r\geq1$. For $a=0$ we have
+$m-r=q-1-r\geq0$, with equality exactly when $q=d+1$ and $r=d$.
+In the latter residue first group the arrays as in
+Lemma~\ref{lem:pair}.
+
+For each $a$ use the affine expressions
+\[
+ q=(X-a)/4,\qquad k=2q+\lfloor a/2\rfloor,\qquad m=q-\ind{a=0}.
+\]
+Give every term the horizontal factor $B_{u-1}(k-p-2)$. For
+$a\ne0$ multiply by $B_{h-1}(m-r-1)$. For $a=0$ use only the subtotals for arrays without an initial
+lower run. Each such array represents a pair and contributes
+$B_h(m-r)$ vertically, since its $h$ runs are the $j$ other runs. Summing with multiplicities defines
+$Q_{d,a}(X)$ and gives the required values throughout the range.
+
+For each nonzero term the horizontal degree is at most
+$u-1\leq p\leq2d+1$. The vertical degree is at most $2r+1\leq2d+1$,
+since $h\leq2r+2$ and the optional initial run leaves at most
+$2r+1$ other runs. The total degree is therefore at most $4d+2$.
+Expanding the products over $\mathbb Q$ gives the coefficients.
+Finally evaluate \eqref{eq:exact} for $3\leq n<4d+4$ and compare
+each value with $Q_{d,n\bmod4}(n)$. Precisely the unequal values
+give the exceptions.
+\end{proof}
+
+\paragraph{Formal verification.}
+An earlier version of this paper and its Lean sources are available
+in \cite{zuoluo}. The statement \texttt{P66.solution} counts sets by
+the symmetric difference rule with $|S|+d=\alpha$. It covers the
+table, coefficients, degree bound, threshold, prefix and exceptions.
+In residue zero the implementation stores the member without the
+initial lower run and uses the combined weight. The proof above
+requires no numerical enumeration as a premise.
+
+\section*{Acknowledgements}
+Bowen Zuo provided the ideas and methods, made the research decisions
+and coordinated the work. Xiaojuan Luo supervised the research
+direction. The authors report no grant support.
+
+Under Bowen Zuo's direction, OpenAI's generative AI tools assisted in developing
+and checking the mathematical arguments, including the reconstruction
+of columns and the treatment of zero lengths. They were used to
+write the checking code and Lean formalisation, to test examples
+and to compare the claims with the cited literature. They also
+drafted, reorganised and polished the English text and prepared
+the \LaTeX{} source.
+
+\begin{thebibliography}{9}
+\bibitem{alba}
+H. de Alba, W. Carballosa, J. Lea\~nos and L. M. Rivera,
+\href{https://ajc.maths.uq.edu.au/v76.p387}{Independence and matching
+numbers of some token graphs}, \emph{Australas. J. Combin.}
+\textbf{76} (2020), 387--403.
+
+\bibitem{bogart}
+T. Bogart and K. Woods,
+\href{https://doi.org/10.37236/14617}{Counting with two-level polynomials},
+\emph{Electron. J. Combin.} \textbf{33}(3) (2026), P3.18.
+
+\bibitem{rivera}
+L. M. Rivera, Independent sets in the 2-token graph of a cycle and
+kings on the torus, preprint (2026),
+\href{https://arxiv.org/abs/2611.22830v1}{arXiv:2611.22830v1}.
+
+\bibitem{zuoluo}
+B. Zuo and X. Luo, Counting independent sets at fixed deficit in the
+two-token graph of a cycle, preprint and Lean sources,
+\href{https://github.com/AlexZander-666/cycle-two-token-deficit/releases/tag/v1.0.0}{GitHub, version 1.0.0} (2026).
+\end{thebibliography}
+\end{document}
