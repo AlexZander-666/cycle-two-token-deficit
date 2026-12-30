@@ -1,0 +1,83 @@
+Source 7cae66843eabce5a27965992a500d6c13bc6fc73
+2026-12-30T16:38:47.412649+00:00 leanchecker -v Original exit=0 22e2fd1f464929bb1cbaebbda1559d8f46dbe7c547212c4e31e10a96234a2fe6
+2026-12-30T16:38:50.208756+00:00 leanchecker -v Arc exit=0 a54a335cecdf12d7e83a11a7776f659fa1e59c533d842ef0364f4d4a0ed00eea
+2026-12-30T16:38:52.433949+00:00 leanchecker -v Tail exit=0 b4bab9f97d1fa9eafa2693ecec16aa10347a2a95ddd05b5ce67823211af62321
+2026-12-30T16:38:54.471485+00:00 leanchecker -v Representative exit=0 88e234797a03fcb69527a1292e4cebfb6bebb172813799071d9378faa03828b8
+2026-12-30T16:38:57.126760+00:00 leanchecker -v Actual exit=0 5bab53c106ddb9c66ce684376504a2ea17cfc67b2c884cfb58f008df51bdf1e5
+2026-12-30T16:38:59.532464+00:00 leanchecker -v Vertical exit=0 33c3d9722c0f4ea7e3ac4bc307fc2f0b882c14d5f548a58477e4c8e4b8a00485
+2026-12-30T16:39:01.826785+00:00 leanchecker -v VFiber exit=0 c5e4312ccde9c734d580da6a44f42ea8621fc1d331ef8323a7d675e1fc343cc1
+2026-12-30T16:39:03.856777+00:00 leanchecker -v RingWord exit=0 e064fc57205825d7cc980d2d87e7772a8292d0a877e578a269212b38649f6671
+2026-12-30T16:39:06.073592+00:00 leanchecker -v Pair exit=0 d46a01cac1892a177349eae24cc09d51bb8d7da6a70f6f53b26bd4c4b442e57b
+2026-12-30T16:39:08.228913+00:00 leanchecker -v Classify exit=0 3aad7d52865e377cb3e5533043640b9de2da3c9ed4de97ee5a4e51f223d63c2e
+2026-12-30T16:39:10.057271+00:00 leanchecker -v Runs exit=0 354fdd44b0d5f66e0a6312c82068226df65822a4dece27eae23b04e57fb5ef3f
+2026-12-30T16:39:12.056034+00:00 leanchecker -v Stretch exit=0 b4ad6f0b961a9461310be23c5d120da3b76132954de186d250629c5f2deb1e16
+2026-12-30T16:39:14.214187+00:00 leanchecker -v LayoutRun exit=0 8f56a9cf0c01534e271339385f5a853086d1aaff58f1095b55c91602b3ca0385
+2026-12-30T16:39:16.465310+00:00 leanchecker -v Remainder exit=0 559a6a22017fe23e957395904cc6bd3b83312ac0ff8fa07998348ee35b455934
+2026-12-30T16:39:18.578188+00:00 leanchecker -v Marks exit=0 531e3339c20eed983f2e086fdddd95a07e50c43be5c0b41131bc26d41cdd5c17
+2026-12-30T16:39:20.644956+00:00 leanchecker -v Partition exit=0 538e3aae8c398a1b79deb10971dadfb500b869b498dc32d1f687cc31061d0e80
+2026-12-30T16:39:22.807982+00:00 leanchecker -v Composition exit=0 b20e9f78a59619158727dd18bbad603df95e80df7f9c1d0cfbe83120c697a28d
+2026-12-30T16:39:24.922042+00:00 leanchecker -v RunCount exit=0 68ec54f908dbd88b6064b7aeee387f3e6856f4526c01e5ff04d5d25eec30a4f8
+2026-12-30T16:39:28.222805+00:00 leanchecker -v HorizontalCore exit=0 519f2339cd8b5f33e671efe51f17ccb0c6331cf7ee8447c70524a96b384d2579
+2026-12-30T16:39:30.498154+00:00 leanchecker -v Horizontal exit=0 aa0b2984b490d0475997e501889393aff5d839b42823bbda31e7b815decbbd4f
+2026-12-30T16:39:33.112862+00:00 leanchecker -v HorizontalInverse exit=0 0b057fe4220aec7be792dfd5e948772032de456ce1bbbb358fe755b7353cd60f
+2026-12-30T16:39:35.250134+00:00 leanchecker -v Gap exit=0 63d3fe9f35a50bceea80bd8220b8e135a3541a5a3a90df754d3b3a8e084ab813
+2026-12-30T16:39:37.283888+00:00 leanchecker -v HSum exit=0 3ca9472b3c066944f12eba5c7a7295d95bb6078b162e8377c06e4f3f650c97b2
+2026-12-30T16:39:39.294800+00:00 leanchecker -v WidthSum exit=0 4612b01dbf17f64cffd1f88b321a468827498b3b815b36d4cb490fd40f79176b
+2026-12-30T16:39:41.278563+00:00 leanchecker -v Contract exit=0 51db5054059404a09c4e4f98c4e5c497b6ae8619152233062bcffbe0be29230d
+2026-12-30T16:39:43.257923+00:00 leanchecker -v Join exit=0 e621fd078d34f1861061f090db30a70a8e462265af59d668ce781d60880440c5
+2026-12-30T16:39:45.271775+00:00 leanchecker -v Main exit=0 a3272aad8aa4974cc1f6e28922cc954589a76d0ec1fcab6e2e306931013ab908
+2026-12-30T16:39:47.233386+00:00 leanchecker -v Statement exit=0 def2087dde47733d5f393791774e2ee0c886f3c0a08c1ceea8a8014f8dc4c84a
+2026-12-30T16:39:49.320439+00:00 leanchecker -v Attainment exit=0 b8985785878890b6e188abfb94bb0e2aacafe14c272cf2670be44614697b3365
+2026-12-30T16:39:51.301463+00:00 leanchecker -v Coeff exit=0 3e0659c826370b02cc18ed85f72165b02b4186cf77ed8274f603d82e895cb3b0
+2026-12-30T16:39:53.382095+00:00 leanchecker -v Solution exit=0 46c3f9bd09303d06b900724eccca4c80936728af20eed04d14e3ad99f70a3362
+2026-12-30T16:39:55.604082+00:00 leanchecker -v P66Boundary exit=0 67e627ad818ab1c86f9599b9f4a43e7c754b4331d2d765822ff177dcb27881fc
+2026-12-30T16:40:01.664765+00:00 leanchecker -v P66Cases exit=0 bf96de853cc2d0a37629c0847440f78babca2896e63811f0dc665db930765bd8
+2026-12-30T16:40:04.173945+00:00 leanchecker -v PaperMarks exit=0 901b051ec6a9304b02382ded53941cc7fab29bb39d6cb2ea159bb070e7e9a26e
+2026-12-30T16:40:08.120610+00:00 leanchecker -v PaperInverse exit=0 d233899eda472da55222f1a772daf9c69a20a9bba83b528bc2f60fa803e76372
+2026-12-30T16:40:10.346778+00:00 leanchecker -v P66Bound exit=0 e14ddabd93060e9b1c0acbbc8cdc55ac5cf5784487e8646083079066ef799f9a
+2026-12-30T16:40:12.704881+00:00 leanchecker -v P66Maximum exit=0 717c772f1edd424984cce4f8ec1fbbd62abde561ed3a85986c63bc520f55ed77
+2026-12-30T16:40:15.147654+00:00 leanchecker -v P66Controls exit=0 446dac3bf0b6c427a84ce1d5cdaf675d92c46ea37599764ad1f742f43817cec5
+def P66.CycleCountStatement : (ℕ → Tables) → (ℕ → ℕ → ℕ → ℚ) → Prop :=
+fun build coeffs =>
+  (∀ (n : ℕ),
+      3 ≤ n →
+        (∃ S ⊆ vertices n, independent n S ∧ S.card = n * (n / 2) / 2) ∧
+          ∀ T ⊆ vertices n, independent n T → T.card ≤ n * (n / 2) / 2) ∧
+    ∀ (d : ℕ),
+      (∀ (n : ℕ),
+          3 ≤ n →
+            exactValue (build d) n =
+              {s ∈ (Finset.powersetCard 2 (Finset.range n)).powerset |
+                  independent n s ∧ s.card + d = n * (n / 2) / 2}.card) ∧
+        (∀ a < 4,
+            (tailPoly (build d) a).natDegree ≤ 4 * d + 2 ∧ ∀ (j : ℕ), coeffs d a j = (tailPoly (build d) a).coeff j) ∧
+          (∀ (n : ℕ), 4 * d + 4 ≤ n → Polynomial.eval (↑n) (tailPoly (build d) (n % 4)) = ↑(count n d)) ∧
+            (∀ (n v : ℕ), (n, v) ∈ prefixValues (build d) d ↔ 3 ≤ n ∧ n < 4 * d + 4 ∧ v = count n d) ∧
+              ∀ (n v : ℕ),
+                (n, v) ∈ exceptions (build d) d ↔
+                  3 ≤ n ∧ v = count n d ∧ ↑v ≠ Polynomial.eval (↑n) (tailPoly (build d) (n % 4))
+def P66.Claim : Prop :=
+CycleCountStatement generate coefficient
+def P66.vertices : ℕ → Finset (Finset ℕ) :=
+fun n => Finset.powersetCard 2 (Finset.range n)
+def P66.independent : ℕ → Finset (Finset ℕ) → Prop :=
+fun n s => ∀ x ∈ s, ∀ y ∈ s, delta x y ∉ edges n
+def P66.edges : ℕ → Finset (Finset ℕ) :=
+fun n => Finset.image (fun i => {i, (i + 1) % n}) (Finset.range n)
+def P66.delta : Finset ℕ → Finset ℕ → Finset ℕ :=
+fun x y => x \ y ∪ y \ x
+def P66.family : ℕ → ℕ → Finset (Finset (Finset ℕ)) :=
+fun n d => {s ∈ (vertices n).powerset | independent n s ∧ s.card + d = alpha n}
+def P66.count : ℕ → ℕ → ℕ :=
+fun n d => (family n d).card
+def P66.coefficient : ℕ → ℕ → ℕ → ℚ :=
+fun d a j => tableCoeff a (generate d a) Prod.fst Prod.snd j
+'P66.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P66.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P66.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P66.independence_number' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P66.degree_generated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P66.early' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P66.exception_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P66.tableCoeff_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+
